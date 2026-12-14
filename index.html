@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praveen Kumar S — Creative Portfolio</title>
+<meta name="claude:search" content="A creative portfolio for a content strategist and creative producer, laid out as eight dark, magazine-style pages. It shows the YouTube and Instagram channels worked on with live audience numbers, top video thumbnails, a thumbnail-planning breakdown, a streetwear brand, an AI-made short film storyboard and an AI research workflow. Viewers scroll through and open each channel or video. Also known as a media kit, showreel deck or creative résumé.">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0e0f12; --panel: #17191e; --line: #2a2d35; --ink: #f4f1ea; --muted: #a3a7b1;
+    --gold: #f2b544; --red: #ff5a4e; --green: #3ddc84;
+  }
+  html, body { background: var(--bg); }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .page {
+    width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page; background: var(--bg);
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .page + .page { border-top: 1px solid #22252c; } }
+  .kicker { font-size: 14px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: 92px; line-height: .95; font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: 46px; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; margin: 10px 0 8px; }
+  .lead { font-size: 19px; color: var(--muted); line-height: 1.5; max-width: 760px; }
+  .pgno { position: absolute; bottom: 26px; right: 72px; font-size: 12px; color: #5d616b; letter-spacing: .12em; }
+  .foot { position: absolute; bottom: 26px; left: 72px; font-size: 12px; color: #5d616b; letter-spacing: .12em; }
+  .pill { display: inline-block; font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .link { color: var(--gold); font-weight: 600; font-size: 14px; }
+
+  /* Cover */
+  .cover { background: radial-gradient(circle at 85% 20%, #3a2a10 0, transparent 45%), radial-gradient(circle at 10% 100%, #1d2a3f 0, transparent 50%), var(--bg); }
+  .cover .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+  .cover .role { font-size: 24px; color: var(--muted); margin-top: 20px; max-width: 600px; line-height: 1.35; }
+  .cover .role b { color: var(--ink); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: absolute; left: 72px; right: 72px; bottom: 72px; }
+  .stat { border-top: 2px solid var(--gold); padding-top: 12px; }
+  .stat b { font-size: 40px; font-weight: 800; display: block; line-height: 1; }
+  .stat span { font-size: 14px; color: var(--muted); display: block; margin-top: 6px; }
+
+  /* Channel cards */
+  .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+  .ch { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; }
+  .ch-top { display: flex; align-items: center; gap: 16px; }
+  .ch-top img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #fff; }
+  .ch-name { font-size: 22px; font-weight: 700; }
+  .ch-plat { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .ch-num { font-size: 52px; font-weight: 800; margin: 22px 0 0; line-height: 1; }
+  .ch-num small { font-size: 18px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .ch-role { font-size: 15px; color: var(--muted); margin: 12px 0 18px; line-height: 1.45; flex: 1; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; background: #2a2210; color: var(--gold); align-self: flex-start; margin-bottom: 14px; }
+
+  /* Video grid */
+  .vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 20px; margin-top: 16px; }
+  .vid img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; display: block; border: 1px solid var(--line); }
+  .vid .t { font-size: 14.5px; font-weight: 600; margin-top: 8px; line-height: 1.3; height: 38px; overflow: hidden; }
+  .vid .m { font-size: 13px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+  .vid .m b { color: var(--gold); }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; }
+  .head-row .ident { display: flex; align-items: center; gap: 14px; }
+  .head-row .ident img { width: 54px; height: 54px; border-radius: 50%; background: #fff; }
+  .vids { max-width: 1010px; margin-left: auto; margin-right: auto; }
+  .collage { position: absolute; right: 60px; top: 70px; width: 520px; height: 420px; }
+  .collage img { position: absolute; width: 380px; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+  .collage img:nth-child(1) { right: 0; top: 0; transform: rotate(4deg); }
+  .collage img:nth-child(2) { left: 0; top: 120px; transform: rotate(-5deg); }
+  .collage img:nth-child(3) { right: 30px; top: 230px; transform: rotate(2deg); }
+  .seen { margin-top: 22px; }
+  .seen .lbl { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .seen .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .seen img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; display: block; border: 1px solid var(--line); }
+
+  /* Thumbnail planning */
+  .tp { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; margin-top: 24px; align-items: start; }
+  .tp-main img { width: 100%; border-radius: 14px; display: block; border: 1px solid var(--line); }
+  .tp-main .cap { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .rules { display: grid; gap: 14px; }
+  .rule { display: grid; grid-template-columns: 44px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .rule .n { width: 44px; height: 44px; border-radius: 10px; background: var(--gold); color: #111; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  .rule b { font-size: 16px; display: block; }
+  .rule span { font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .mini img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block; }
+
+  /* Reels */
+  .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: start; align-self: start; }
+  .reel { position: relative; }
+  .reel img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; display: block; border: 1px solid var(--line); }
+  .reel .v { position: absolute; left: 10px; bottom: 10px; background: rgba(0,0,0,.72); padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .split { display: grid; grid-template-columns: 380px 1fr; gap: 48px; margin-top: 18px; }
+  .facts { display: grid; gap: 14px; margin-top: 22px; }
+  .fact { border-left: 3px solid var(--gold); padding-left: 14px; }
+  .fact b { font-size: 30px; font-weight: 800; display: block; line-height: 1.1; }
+  .fact span { font-size: 14px; color: var(--muted); }
+  ul.clean { list-style: none; margin-top: 18px; }
+  ul.clean li { font-size: 15.5px; color: var(--muted); padding: 7px 0 7px 22px; position: relative; line-height: 1.45; }
+  ul.clean li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); position: absolute; left: 0; top: 14px; }
+  ul.clean li b { color: var(--ink); }
+
+  /* Goli soda */
+  .goli { display: grid; grid-template-columns: 560px 1fr; gap: 44px; margin-top: 6px; align-items: start; }
+  .goli img.sb { width: 100%; border-radius: 12px; display: block; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .shots img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 10px; display: block; }
+  .shots div span { font-size: 11.5px; color: var(--muted); display: block; margin-top: 4px; }
+  .quote { font-size: 22px; font-style: italic; line-height: 1.35; border-left: 3px solid var(--gold); padding-left: 16px; margin-top: 18px; }
+
+  /* AI flow */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 34px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; position: relative; min-height: 190px; }
+  .step .n { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: .12em; }
+  .step b { display: block; font-size: 20px; margin: 8px 0; }
+  .step span { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .step.h { border-color: var(--gold); background: #211b0f; }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); color: var(--gold); font-weight: 800; font-size: 18px; }
+  .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+  .results div { border-top: 2px solid var(--gold); padding-top: 12px; }
+  .results b { font-size: 38px; font-weight: 800; display: block; line-height: 1; }
+  .results span { font-size: 14px; color: var(--muted); }
+
+  /* Contact */
+  .contact { background: radial-gradient(circle at 80% 80%, #3a2a10 0, transparent 50%), var(--bg); display: flex; flex-direction: column; justify-content: center; }
+  .contact h1 { font-size: 84px; }
+  .clist { margin-top: 36px; display: grid; gap: 14px; }
+  .clist div { font-size: 22px; }
+  .clist span { display: inline-block; width: 140px; color: var(--muted); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+  .dl { position: fixed; top: 16px; right: 16px; z-index: 10; background: var(--gold); color: #111; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  @media print { .dl { display: none; } }
+</style>
+</head>
+<body>
+<a class="dl" href="Praveen_Kumar_S_Creative_Portfolio.pdf" download>Download PDF</a>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="collage">
+    <img src="img/yt_qfVbRAZ-4rs.jpg" alt="">
+    <img src="img/yt_TPHDtYiUquk.jpg" alt="">
+    <img src="img/yt_F6VIm1-pmHY.jpg" alt="">
+  </div>
+  <img class="avatar" src="img/ig_praveen.jpg" alt="">
+  <div class="kicker" style="margin-top:28px">Creative Portfolio · 2026</div>
+  <h1 style="margin-top:14px">Praveen<br>Kumar S</h1>
+  <div class="role"><b>Content strategist &amp; creative producer.</b> Ideas, scripts, thumbnails and AI workflows.</div>
+  <div class="stats">
+    <div class="stat"><b>157K</b><span>YouTube subscribers on Stonkzz, a channel I worked on</span></div>
+    <div class="stat"><b>1M</b><span>views on the channel's top video, a Tamil trading masterclass</span></div>
+    <div class="stat"><b>~300</b><span>videos in an education course I helped plan</span></div>
+    <div class="stat"><b>5×</b><span>faster research with an AI workflow I built</span></div>
+  </div>
+</section>
+
+<!-- 2. CHANNELS -->
+<section class="page">
+  <div class="kicker">Channels &amp; brands</div>
+  <h2>Where my work lives</h2>
+  <p class="lead">Live audience numbers as of 14 December 2026. Tap any card to open the channel.</p>
+  <div class="channels">
+    <a class="ch" href="https://www.youtube.com/@stonkzz-bg">
+      <span class="badge">Creative production</span>
+      <div class="ch-top"><img src="img/yt_stonkzz.jpg" alt=""><div><div class="ch-name">Stonkzz</div><div class="ch-plat">YouTube · @stonkzz-bg</div></div></div>
+      <div class="ch-num">157K<small>subscribers</small></div>
+      <div class="ch-role">318 videos. Finance education in Tamil and English. I edited and produced videos, coordinated editors and helped plan a ~300-video course. Oct 2025 – Nov 2026.</div>
+      <span class="link">youtube.com/@stonkzz-bg ↗</span>
+    </a>
+    <a class="ch" href="https://www.instagram.com/stonkzz._/">
+      <span class="badge">Short-form</span>
+      <div class="ch-top"><img src="img/ig_stonkzz.jpg" alt=""><div><div class="ch-name">Stonkzz</div><div class="ch-plat">Instagram · @stonkzz._</div></div></div>
+      <div class="ch-num">52K<small>followers</small></div>
+      <div class="ch-role">274 posts. Short-form finance reels that turn big money topics into quick, simple lessons.</div>
+      <span class="link">instagram.com/stonkzz._ ↗</span>
+    </a>
+    <a class="ch" href="https://www.instagram.com/noomore.in/">
+      <span class="badge">Founder · D2C brand</span>
+      <div class="ch-top"><img src="img/ig_noomore.jpg" alt=""><div><div class="ch-name">Noo More</div><div class="ch-plat">Instagram · @noomore.in</div></div></div>
+      <div class="ch-num">3.7K<small>followers</small></div>
+      <div class="ch-role">My streetwear brand, "Fashion with purpose". I own the brand voice, product messaging and every launch video. Shop: noomore.in</div>
+      <span class="link">instagram.com/noomore.in ↗</span>
+    </a>
+  </div>
+  <div class="pgno">02</div>
+</section>
+
+<!-- 3. STONKZZ TOP VIDEOS -->
+<section class="page">
+  <div class="head-row">
+    <div>
+      <div class="kicker">Stonkzz · YouTube</div>
+      <h2>Top-performing videos</h2>
+    </div>
+    <div class="ident"><img src="img/yt_stonkzz.jpg" alt=""><div><b style="font-size:18px">157K subscribers</b><div style="color:var(--muted);font-size:13px">318 videos</div></div></div>
+  </div>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=qfVbRAZ-4rs"><img src="img/yt_qfVbRAZ-4rs.jpg" alt=""><div class="t">100 Minutes Trading Masterclass for Beginners | Tamil</div><div class="m"><b>1M views</b><span>1h 41m</span></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=TPHDtYiUquk"><img src="img/yt_TPHDtYiUquk.jpg" alt=""><div class="t">If I Were in My 20s, I'd Invest Like THIS ft. Madurai Veeran</div><div class="m"><b>368K views</b><span>Podcast · 1h 36m</span></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=F6VIm1-pmHY"><img src="img/yt_F6VIm1-pmHY.jpg" alt=""><div class="t">From Lifestyle Broke to Actually Rich: The Gen Z Blueprint</div><div class="m"><b>333K views</b><span>10m</span></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=RQKatyrM72E"><img src="img/yt_RQKatyrM72E.jpg" alt=""><div class="t">"I Make ₹1 Lakh and Have No Money Left!" – Financial Audit</div><div class="m"><b>198K views</b><span>21m</span></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=Tf_qNnuiug8"><img src="img/yt_Tf_qNnuiug8.jpg" alt=""><div class="t">₹500 SIP to ₹1 Crore: The Roadmap to Wealth</div><div class="m"><b>197K views</b><span>16m</span></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=f3rTPMTsNJU"><img src="img/yt_f3rTPMTsNJU.jpg" alt=""><div class="t">How to Start US Stock Investing with Just ₹500!</div><div class="m"><b>173K views</b><span>12m</span></div></a>
+  </div>
+  <div class="pgno">03</div>
+</section>
+
+<!-- 4. THUMBNAIL PLANNING -->
+<section class="page">
+  <div class="kicker">Thumbnail &amp; title planning</div>
+  <h2>How a thumbnail earns the click</h2>
+  <div class="tp">
+    <div class="tp-main">
+      <img src="img/yt_F6VIm1-pmHY.jpg" alt="">
+      <div class="cap">"Gen Z can't be rich": 333K views. One bold claim, one face and the brands the viewer already spends on.</div>
+      <div class="mini">
+        <img src="img/yt_Tf_qNnuiug8.jpg" alt="">
+        <img src="img/yt_RQKatyrM72E.jpg" alt="">
+        <img src="img/yt_j1rK8xs9MNU.jpg" alt="">
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><div class="n">1</div><div><b>Three words, not a sentence</b><span>"Don't waste your 20s", "Fixing her finance". Thumbnail text adds to the title instead of repeating it.</span></div></div>
+      <div class="rule"><div class="n">2</div><div><b>A face with one clear emotion</b><span>Doubt, shock or calm confidence, so the viewer feels the story before they read anything.</span></div></div>
+      <div class="rule"><div class="n">3</div><div><b>Money made visual</b><span>₹500 → ₹1 crore lines, green charts, cash stacks. The promise is readable in under a second.</span></div></div>
+      <div class="rule"><div class="n">4</div><div><b>Tension in the title</b><span>A problem, a bold claim or a question: "Can SIP make you rich?", "The Brutal Truth…"</span></div></div>
+      <div class="rule"><div class="n">5</div><div><b>Built for a phone screen</b><span>High contrast (red/black, green/white), at most two subjects, readable at thumbnail size.</span></div></div>
+    </div>
+  </div>
+  <div class="pgno">04</div>
+</section>
+
+<!-- 5. NOO MORE -->
+<section class="page">
+  <div class="split">
+    <div>
+      <div class="kicker">Founder · Noo More</div>
+      <h2>A streetwear brand built on content</h2>
+      <p class="lead" style="font-size:17px">Customers buy online without trying the product on, so every reel has to sell the fit, the feel and the attitude.</p>
+      <div class="facts">
+        <div class="fact"><b>3.7K</b><span>Instagram followers, built organically</span></div>
+        <div class="fact"><b>7.3K</b><span>views on the top reel</span></div>
+      </div>
+      <ul class="clean">
+        <li><b>Brand voice:</b> "Fashion with purpose. Noo More Compromise."</li>
+        <li><b>Cross-promotion:</b> Noo More tees appear in Stonkzz video thumbnails.</li>
+        <li><b>Shop:</b> noomore.in · <b>IG:</b> @noomore.in</li>
+      </ul>
+    </div>
+    <div class="reels" style="margin-top:8px">
+      <a class="reel" href="https://www.instagram.com/noomore.in/reel/DUS_CMhiTxn/"><img src="img/nm_DUS_CMhiTxn.jpg" alt=""><span class="v">▶ 7,349</span></a>
+      <a class="reel" href="https://www.instagram.com/noomore.in/reel/DOI-BTOE6i3/"><img src="img/nm_DOI-BTOE6i3.jpg" alt=""><span class="v">▶ 4,839</span></a>
+      <a class="reel" href="https://www.instagram.com/noomore.in/reel/DN0bHlg5lbm/"><img src="img/nm_DN0bHlg5lbm.jpg" alt=""><span class="v">▶ 4,467</span></a>
+      <a class="reel" href="https://www.instagram.com/noomore.in/reel/DfkKtOyPID0/"><img src="img/nm_DfkKtOyPID0.jpg" alt=""><span class="v">▶ 4,414</span></a>
+      <div class="seen" style="grid-column: 1 / -1">
+        <div class="lbl">Seen on Stonkzz: Noo More tees in videos with 197K+ views</div>
+        <div class="row">
+          <img src="img/yt_Tf_qNnuiug8.jpg" alt="">
+          <img src="img/yt_RQKatyrM72E.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pgno">05</div>
+</section>
+
+<!-- 6. MR GOLI SODA -->
+<section class="page">
+  <div class="goli">
+    <div>
+      <img class="sb" src="img/goli-storyboard.jpg" alt="Mr. Goli Soda storyboard" style="max-height:608px;object-fit:cover;object-position:top">
+    </div>
+    <div>
+      <div class="kicker">AI brand film · Concept to storyboard</div>
+      <h2>Mr. Goli Soda</h2>
+      <p class="lead" style="font-size:16.5px">A 43-second film that sells a marble-stopper soda through a memory, not a feature list. I wrote the script, planned 15 timed shots and generated every frame with AI, keeping characters consistent across all of them.</p>
+      <div class="quote">"My dad never once said 'I love you' to me…"</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px">The 3-second hook</div>
+      <div class="shots">
+        <div><img src="img/shot07.jpg" alt=""><span>07 · the gift</span></div>
+        <div><img src="img/shot09.jpg" alt=""><span>09 · the ritual</span></div>
+        <div><img src="img/shot12.jpg" alt=""><span>12 · present day</span></div>
+        <div><img src="img/shot14.jpg" alt=""><span>14 · visual rhyme</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pgno">06</div>
+</section>
+
+<!-- 7. AI WORKFLOW -->
+<section class="page">
+  <div class="kicker">AI workflow · Built and used daily</div>
+  <h2>Research to message in 3 minutes</h2>
+  <p class="lead">A system I built with Claude, browser automation and Google Sheets to find, qualify and reach creators for my content consulting work. Nothing goes out without my review.</p>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><b>Research</b><span>Pulls an account's last 12 short-form videos, follower count and post dates.</span></div>
+    <div class="step"><div class="n">02</div><b>Measure</b><span>Posting frequency and median views as a % of followers.</span></div>
+    <div class="step"><div class="n">03</div><b>Qualify</b><span>Fixed rules: posts regularly, views under ~30% of followers, sells something.</span></div>
+    <div class="step"><div class="n">04</div><b>Draft</b><span>Observation → credibility → clear ask. No unverified claims, no links.</span></div>
+    <div class="step h"><div class="n">05</div><b>Human review</b><span>I approve every batch. Every send, skip and reply is logged.</span></div>
+  </div>
+  <div class="results">
+    <div><b>15 → 3 min</b><span>research time per account</span></div>
+    <div><b>18</b><span>accounts researched in the first live run</span></div>
+    <div><b>3</b><span>filtered out by the rules</span></div>
+    <div><b>15</b><span>personalised messages approved</span></div>
+  </div>
+  <div class="pgno">07</div>
+</section>
+
+<!-- 8. CONTACT -->
+<section class="page contact">
+  <div class="kicker">Let's work together</div>
+  <h1 style="margin-top:14px">Good content<br>deserves to be seen.</h1>
+  <div class="clist">
+    <div><span>Email</span><a href="mailto:praveenkumar13112004@gmail.com">praveenkumar13112004@gmail.com</a></div>
+    <div><span>Phone</span>+91 7418578360</div>
+    <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/praveen-kumar-37270b25a/">linkedin.com/in/praveen-kumar-37270b25a</a></div>
+    <div><span>Website</span><a href="https://peekay.online">peekay.online</a></div>
+    <div><span>Instagram</span><a href="https://www.instagram.com/praveen.psd_/">@praveen.psd_</a></div>
+  </div>
+  <div class="foot">Bengaluru, India · Open to full-time remote roles</div>
+</section>
+
+<script>
+{
+  const fit = () => { document.body.style.zoom = Math.min(1, document.documentElement.clientWidth / 1280); };
+  fit();
+  addEventListener('resize', fit);
+}
+</script>
+</body>
+</html>
